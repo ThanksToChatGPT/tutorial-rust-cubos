@@ -188,7 +188,7 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
   function colorearPorHilo(activo) {
     $(".por-hilo").checked = activo;
     escena.cambiarColorPorHilo(activo);
-    const nombres = ["main", "hilo 1", "hilo 2", "hilo 3", "hilo 4"];
+    const nombres = ["main", "1", "2", "3", "4"];
     $(".leyenda").innerHTML = activo
       ? nombres.map((n, i) => `<span style="--color: ${COLORES_HILO[i]}">${n}</span>`).join("")
       : "";

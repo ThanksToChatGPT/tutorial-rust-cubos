@@ -81,7 +81,6 @@ function cambiarProyectar(activo) {
   document.body.classList.toggle("proyectar", activo);
   progreso.guardarOpcion("proyectar", activo);
   diapos.forEach((d) => d.refrescar?.());
-  escena.ajustarTamano();
 }
 
 // --- Teclado: flechas para pasar, I para el índice, P para proyectar ---

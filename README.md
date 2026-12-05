@@ -37,6 +37,14 @@ node pruebas/probar_retos.mjs playground
 
 Corre la solución de cada reto, revisa que pase su verificador y que el código inicial dé el error esperado. Con `local` en vez de `playground` usa el servidor propio. Se puede filtrar por nombre: `node pruebas/probar_retos.mjs playground fila`.
 
+## Publicar en la página del curso
+
+La carpeta `sitio/` se copia tal cual a `progconcurrente/tutoriales/Rust_2026_02/` del repositorio https://github.com/ferestrepoca/paradigmas-de-programacion. Son solo archivos estáticos, así que GitHub Pages los sirve sin cambios. Las texturas y la piel del personaje se pueden reemplazar por otros PNG con los mismos nombres (`sitio/texturas/` y `sitio/personaje/`); para generarlas de nuevo: `python herramientas/generar_texturas.py`.
+
+## Agregar o cambiar un reto
+
+Cada tema es una carpeta en `sitio/contenido/` con un `tema.js` (teoría, enunciado, pistas y verificador) y, por cada reto, `nombre.inicial.rs` y `nombre.solucion.rs`. El orden de los temas está en `sitio/contenido/indice.js`. Después de cambiar algo, correr `node pruebas/probar_retos.mjs playground`.
+
 ## Documentación
 
 En `docs/` están el avance (`PROGRESO.md`), las decisiones de diseño (`DECISIONES.md`) y cómo se conectan las piezas (`ARQUITECTURA.md`).

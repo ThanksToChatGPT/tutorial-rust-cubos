@@ -12,7 +12,7 @@ const CARAS = {
   Madera: ["madera_arriba", "madera_lado", "madera_arriba"],
 };
 const TRANSPARENTES = ["Agua", "Vidrio", "Hojas"];
-const COLORES_HILO = ["#ffffff", "#ff5c5c", "#4fc3ff", "#7dff6a", "#ffd23f", "#d77dff", "#ff9a3c", "#3cffd2"];
+export const COLORES_HILO = ["#ffffff", "#ff5c5c", "#4fc3ff", "#7dff6a", "#ffd23f", "#d77dff", "#ff9a3c", "#3cffd2"];
 
 const cargador = new THREE.TextureLoader();
 const texturas = {};
@@ -108,7 +108,7 @@ export class Escena {
 
     this.tiempoAnterior = performance.now();
     this.renderer.setAnimationLoop((tiempo) => this.cuadro(tiempo));
-    new ResizeObserver(() => this.ajustarTamano()).observe(document.body);
+    this.observador = new ResizeObserver(() => this.ajustarTamano());
   }
 
   // Pone el lienzo dentro del panel de un reto.
@@ -116,7 +116,8 @@ export class Escena {
     contenedor.appendChild(this.renderer.domElement);
     this.contenedor = contenedor;
     this.alInformar = alInformar;
-    this.ajustarTamano();
+    this.observador.disconnect(); // se ajusta cada vez que el panel cambia de tamaño
+    this.observador.observe(contenedor);
   }
 
   mirar({ objetivo, posicion }) {
@@ -261,5 +262,3 @@ export class Escena {
     this.alInformar?.(punto ? `(${Math.round(punto.x)}, 0, ${Math.round(punto.z)}) aire` : "");
   }
 }
-
-export { COLORES_HILO };

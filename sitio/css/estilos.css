@@ -107,19 +107,20 @@ code {
 /* ---------- Teoría ---------- */
 
 .teoria {
-  align-items: center;
-  justify-content: center;
-  padding: 2em 4em;
-  font-size: 1.35em;
+  overflow: auto;
+  padding: 1.5em 3em;
+  font-size: 1.25em;
 }
 
+/* margin: auto centra sin cortar el contenido cuando no cabe. */
 .teoria-contenido {
+  margin: auto;
   width: 100%;
   max-width: 1300px;
 }
 
 .teoria h2 {
-  font-size: 2em;
+  font-size: 1.8em;
   margin: 0 0 0.6em;
   color: var(--acento);
 }
@@ -141,15 +142,14 @@ code {
 }
 
 .teoria-cuerpo .codigo {
-  flex: 1.2;
+  flex: 1.4;
   margin: 0;
   padding: 1em 1.2em;
   background: var(--panel);
   border: 1px solid var(--borde);
   border-radius: 8px;
-  font: 0.75em / 1.5 "Cascadia Code", Consolas, monospace;
+  font: 0.68em / 1.45 "Cascadia Code", Consolas, monospace;
   overflow: auto;
-  max-height: 70vh;
 }
 
 .portada {
@@ -158,11 +158,6 @@ code {
 
 .portada h2 {
   font-size: 3em;
-}
-
-.teoria img {
-  max-width: 100%;
-  border-radius: 8px;
 }
 
 /* ---------- Reto ---------- */
@@ -263,7 +258,7 @@ code {
 }
 
 .consola {
-  height: 30%;
+  height: 25%;
   margin: 0;
   padding: 0.5em 0.8em;
   overflow: auto;
@@ -331,8 +326,10 @@ code {
 
 .controles-mundo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1em;
+  gap: 0.3em 1em;
+  white-space: nowrap;
   padding: 0.4em 0.8em;
   background: var(--panel);
   border-top: 1px solid var(--borde);
@@ -341,7 +338,11 @@ code {
 
 .leyenda {
   display: flex;
-  gap: 0.6em;
+  gap: 0.5em;
+}
+
+.leyenda:empty {
+  display: none;
 }
 
 .leyenda span::before {

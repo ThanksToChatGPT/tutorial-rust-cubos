@@ -23,8 +23,3 @@ export function caja([x1, y1, z1], [x2, y2, z2], tipo) {
         lista.push([x, y, z, tipo]);
   return lista;
 }
-
-// Busca en la salida del programa (lo que imprimió println!) un texto.
-export function imprimio(salida, texto) {
-  return salida.includes(texto) ? null : `El programa debería imprimir "${texto}".`;
-}

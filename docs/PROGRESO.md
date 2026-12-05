@@ -11,7 +11,7 @@
 | 3 | Retos 1, 2, 4, 5 y 10 completos | Hecho |
 | 4 | Servidor propio en Docker | Hecho |
 | 5 | Resto de los retos y diapositiva de Horizon | Hecho |
-| 6 | Personaje, modo para proyectar, revisión de que el código sea simple | Pendiente |
+| 6 | Personaje, modo para proyectar, revisión de que el código sea simple | Hecho, salvo los nombres |
 
 ## Etapa 1
 
@@ -66,11 +66,27 @@ Probado:
 - En el navegador: la esfera (escrita con números sueltos, que antes daba E0689; se arregló poniendo constantes `i32` en los rangos), el personaje caminando y las dos diapositivas de Horizon.
 - Los datos de Horizon salen de playhorizon.dev (página principal, benchmarks, FAQ y "how Horizon is built"). El sitio no dice por qué eligieron Rust ni cómo usan la concurrencia; la segunda diapositiva lo aclara y lo presenta como nuestra lectura.
 
+## Etapa 6
+
+- Personaje: ya estaba desde la etapa 2; ahora lo usa el reto 2.4.
+- Modo para proyectar (tecla P): en 1366 × 768 la teoría se salía por arriba y el código necesitaba barra horizontal. Se cambió el centrado (con `margin: auto`, que no corta) y se ajustaron tamaños. Los controles del mundo ahora caben en dos líneas.
+- El lienzo 3D se ajusta a su panel con un `ResizeObserver` sobre el panel (antes, al abrir pistas, el lienzo quedaba más alto que el panel).
+- Limpieza: se quitó una ayuda de verificación sin uso (`imprimio`) y un estilo sin uso.
+- Recorrido por las 37 diapositivas con la flecha derecha: sin errores en la consola del navegador. Las 3 pistas se abren en orden y el botón se desactiva al final.
+- Prueba final: los 15 retos dan OK con `playground` y con `local`.
+
+## Para presentar el lunes
+
+- Retos en vivo: 2.1 (diapositiva 7), 4.1 (14), 5.1 (17) y 10.1 (30). El índice (tecla I) los marca "(en vivo)".
+- Conviene llevar el servidor propio encendido como respaldo por si falla internet: `docker compose up -d` en `servidor/` y elegir "Servidor propio" arriba.
+- El navegador guarda el código y el progreso de cada reto. Para empezar limpio en el computador de la presentación, borrar los datos del sitio en el navegador.
+
 ## Problemas abiertos
 
+- Faltan los nombres de los integrantes: dicen "(pendiente)" en la portada (`contenido/00-inicio/tema.js`) y en la última diapositiva (`contenido/12-cierre/tema.js`).
 - El PDF `12_Lineamientos_Presentacion .pdf` no está en `Presentacion/`. Usamos el resumen de `Tutorial_Rust_Lineamientos.md`.
 - No hay Rust instalado en el equipo; se prueba con el Playground y con el servidor propio en Docker.
 
 ## Siguiente paso
 
-Etapa 6: revisar el modo para proyectar, revisar que el código sea simple y poner los nombres de los integrantes.
+Poner los nombres de los integrantes. Después, cuando el grupo lo decida, copiar `sitio/` a `progconcurrente/tutoriales/Rust_2026_02/` del repositorio del profesor (todavía no se ha tocado ese repositorio).

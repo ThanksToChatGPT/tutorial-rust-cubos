@@ -34,4 +34,11 @@ tutorial-rust/
 | `contenido.js` | Cargar los temas y los `.rs` de cada reto |
 | `verificar.js` | Ayudas para escribir verificadores |
 
-Estos cuatro no tocan la página, por eso también los usa `pruebas/probar_retos.mjs` desde Node.
+| `principal.js` | Arma las diapositivas, navegación con teclado, índice, modo proyectar |
+| `teoria.js` | Diapositiva de teoría con el código resaltado (CodeMirror `runMode`) |
+| `reto.js` | Diapositiva de reto: editor, botones, consola, pistas y veredicto |
+| `escena.js` | Mundo 3D: un `InstancedMesh` por tipo de bloque, animación, cámara, coordenadas |
+| `personaje.js` | Personaje de cajas que camina con `mover_personaje` |
+| `progreso.js` | Lo que se guarda en `localStorage` |
+
+Los primeros cuatro (`mundo.js`, `ejecutar.js`, `contenido.js`, `verificar.js`) no tocan la página, por eso también los usa `pruebas/probar_retos.mjs` desde Node.

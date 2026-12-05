@@ -53,3 +53,19 @@ three.js 0.187 (`three.module.js`, `three.core.js` y `OrbitControls.js`) y CodeM
 ## Se abre con un servidor estático
 
 Los módulos de JavaScript y las texturas de WebGL no cargan desde `file://` en Chrome, así que el sitio se abre con un servidor estático cualquiera (`python -m http.server`). En GitHub Pages funciona sin cambios.
+
+## Una sola escena 3D para todos los retos
+
+Hay un solo `WebGLRenderer`. Cuando se muestra un reto, su lienzo se mueve al panel de ese reto y se carga el último mundo que se corrió ahí. Los navegadores limitan cuántos contextos WebGL puede haber, y así no hay que crear uno por reto.
+
+## Un InstancedMesh por tipo de bloque, rearmado cuando cambia
+
+Cada tipo de bloque es un `InstancedMesh`. Cuando el mundo cambia, se vuelven a escribir todas sus matrices. Es más simple que llevar la cuenta de qué instancia es cada bloque, y con 20.000 bloques sigue siendo rápido. Si un tipo ya no cabe, se crea otro mesh con el doble de capacidad.
+
+## Animación con una cola de acciones
+
+El programa corre completo en el servidor y la página recibe la lista de acciones. La escena las aplica de a poco según la velocidad (de 5 a 2.000 bloques por segundo) y el botón "Saltar animación" aplica las que faltan. El veredicto se muestra al terminar la animación.
+
+## Texturas y personaje con nombres fijos
+
+Cada tipo de bloque usa `texturas/<nombre>.png` (en minúscula). Pasto y Madera tienen caras distintas: `pasto_arriba`, `pasto_lado`, `madera_arriba`, `madera_lado`; la tabla está en `escena.js` (`CARAS`). El personaje usa `personaje/cara.png`, `cabeza.png`, `torso.png`, `brazo.png` y `pierna.png`, una imagen por parte del cuerpo, más fácil de reemplazar que un atlas.

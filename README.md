@@ -43,7 +43,7 @@ La carpeta `sitio/` se copia tal cual a `progconcurrente/tutoriales/Rust_2026_02
 
 ## Agregar o cambiar un reto
 
-Cada tema es una carpeta en `sitio/contenido/` con un `tema.js` (teoría, enunciado, pistas y verificador) y, por cada reto, `nombre.inicial.rs` y `nombre.solucion.rs`. El orden de los temas está en `sitio/contenido/indice.js`. Después de cambiar algo, correr `node pruebas/probar_retos.mjs playground`.
+Cada tema es una carpeta en `sitio/contenido/` con un `tema.js` (diapositivas, enunciado, pistas y verificador) y, por cada reto, `nombre.inicial.rs` y `nombre.solucion.rs`. El orden de los temas está en `sitio/contenido/indice.js`. Cada diapositiva puede decir su `tipo` (`teoria`, `portada`, `linea-tiempo` o `tarjetas`); los componentes están en `sitio/js/diapositivas/`. Después de cambiar algo, correr `node pruebas/probar_retos.mjs playground`.
 
 ## Documentación
 

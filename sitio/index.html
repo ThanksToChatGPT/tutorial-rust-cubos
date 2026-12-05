@@ -19,26 +19,39 @@
 </head>
 <body>
   <nav id="barra">
-    <button id="abrir-indice" title="Índice (I)">☰ Índice</button>
-    <strong>Tutorial de Rust</strong>
-    <span id="resueltos"></span>
+    <button id="abrir-indice" class="plano" title="Índice (tecla I)">Índice</button>
+    <p id="ubicacion"><span id="tema-numero"></span><span id="tema-titulo"></span></p>
     <span class="espacio"></span>
-    <label>Compilar en <select id="backend"></select></label>
-    <button id="proyectar" title="Letra grande (P)">Proyectar</button>
-    <button id="anterior" title="Anterior (←)">←</button>
-    <span id="contador"></span>
-    <button id="siguiente" title="Siguiente (→)">→</button>
+    <span id="resueltos"></span>
+    <label class="campo">Compilar en <select id="backend"></select></label>
+    <button id="proyectar" class="plano" title="Letra grande para proyectar (tecla P)">Proyectar</button>
+    <div class="navegacion">
+      <button id="anterior" class="icono" title="Anterior" aria-label="Anterior">
+        <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>
+      </button>
+      <span id="contador"></span>
+      <button id="siguiente" class="icono" title="Siguiente" aria-label="Siguiente">
+        <svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+    </div>
   </nav>
+  <div id="avance"><span></span></div>
 
   <main id="diapositivas"></main>
 
   <dialog id="indice">
     <div class="indice-cabecera">
       <h2>Índice</h2>
-      <button id="cerrar-indice">Cerrar</button>
+      <button id="cerrar-indice" class="plano">Cerrar</button>
     </div>
-    <p class="ayuda">Teclas: ← → para pasar, I para el índice, P para proyectar, Ctrl + Enter para ejecutar y Esc para salir del editor.</p>
     <div id="indice-lista"></div>
+    <p class="ayuda">
+      <kbd>Flechas</kbd> pasar de diapositiva
+      <kbd>I</kbd> índice
+      <kbd>P</kbd> proyectar
+      <kbd>Ctrl</kbd> + <kbd>Enter</kbd> ejecutar
+      <kbd>Esc</kbd> salir del editor
+    </p>
   </dialog>
 </body>
 </html>

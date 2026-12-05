@@ -97,3 +97,18 @@ Cuando la cola de acciones llega a un `mover_personaje`, la escena se detiene ha
 ## Diapositiva de Horizon con datos de su página
 
 Lo que dice sobre Horizon sale de playhorizon.dev (diciembre de 2026). Su página no explica por qué eligieron Rust ni cómo usan hilos, así que la diapositiva "¿Por qué Rust sirve para algo así?" lo dice y presenta las razones como nuestra lectura, conectadas con los temas del tutorial.
+
+## Rediseño visual
+
+Después de la primera versión, el grupo pidió que se viera menos genérico. Cambios:
+
+- Se quitó el subtítulo "Tema N" que se repetía en cada diapositiva; ahora el tema actual se ve una sola vez en la barra de arriba, junto con una barra de avance.
+- Sin símbolos de texto (✓, ✗, ☰, ■, ·, flechas). El estado "Resuelto" y "En vivo" son pastillas con color, las flechas de la barra son íconos SVG y los cuadros de la leyenda son cajas de CSS.
+- Paleta más sobria: fondo casi negro, paneles un poco más claros y el naranja solo para lo importante (botón Ejecutar, número de tema y reto, tarjeta de concurrencia).
+- La letra crece con el ancho de la pantalla (`clamp` con `vw`), así se ve igual de proporcionada en 1366 y en 1920 píxeles. En modo proyectar las diapositivas con muchas tarjetas bajan un poco la letra para caber.
+- Seguimos con las fuentes del sistema, sin descargar fuentes.
+
+## Introducción antes de los temas
+
+Antes del tema 1 hay dos bloques nuevos: "Introducción" (línea de tiempo de C, C++ y Rust; por qué Rust; dónde se usa; cómo es el lenguaje, con la concurrencia destacada) e "Instalar y empezar" (comandos de rust-lang.org/tools/install por sistema operativo, rustup y Cargo, y el editor). La diapositiva de instalación marca la tarjeta del sistema operativo de quien la mira, igual que hace la página oficial. Los datos salen de rust-lang.org, del Rust Book, de la encuesta de Stack Overflow 2025 y de los blogs de Google, Microsoft y Chromium sobre errores de memoria.
+

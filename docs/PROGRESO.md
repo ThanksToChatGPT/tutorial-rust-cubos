@@ -75,9 +75,22 @@ Probado:
 - Recorrido por las 37 diapositivas con la flecha derecha: sin errores en la consola del navegador. Las 3 pistas se abren en orden y el botón se desactiva al final.
 - Prueba final: los 15 retos dan OK con `playground` y con `local`.
 
+## Rediseño (después de la etapa 6)
+
+- Componentes: cada tipo de diapositiva tiene su archivo en `sitio/js/diapositivas/` (teoría, portada, línea de tiempo, tarjetas y reto).
+- Diseño nuevo: sin subtítulos repetidos ni símbolos de texto, paleta más sobria, letra que se ajusta a la pantalla.
+- Introducción nueva: línea de tiempo de C, C++ y Rust, por qué Rust, dónde se usa, cómo es el lenguaje (con la concurrencia destacada), instalación por sistema operativo, rustup y Cargo, y el editor (rust-analyzer, Antigravity, Cursor, asistentes de IA). La diapositiva de instalación del tema 1 quedó solo como "Un proyecto de Cargo".
+- Ahora hay 44 diapositivas.
+
+Probado:
+
+- En 1366 × 768 y 1920 × 1080, normal y proyectando: ninguna diapositiva de lectura se sale de la pantalla y ningún ejemplo de código necesita barra horizontal (revisado con un script en el navegador sobre las 44).
+- Reto 10.1 resuelto desde la página con el servidor propio: el veredicto, las pastillas y la leyenda de colores por hilo se ven bien. Sin errores en la consola del navegador.
+- `node pruebas/probar_retos.mjs local`: los 15 retos dan OK.
+
 ## Para presentar el lunes
 
-- Retos en vivo: 2.1 (diapositiva 7), 4.1 (14), 5.1 (17) y 10.1 (30). El índice (tecla I) los marca "(en vivo)".
+- Retos en vivo: 2.1, 4.1, 5.1 y 10.1 (diapositiva 37). El índice (tecla I) los marca con "En vivo".
 - Conviene llevar el servidor propio encendido como respaldo por si falla internet: `docker compose up -d` en `servidor/` y elegir "Servidor propio" arriba.
 - El navegador guarda el código y el progreso de cada reto. Para empezar limpio en el computador de la presentación, borrar los datos del sitio en el navegador.
 

@@ -1,20 +1,22 @@
 // Diapositiva de un reto: enunciado, editor, consola, pistas y mundo 3D.
-import { unirConPreludio, ejecutar, BACKENDS } from "./ejecutar.js";
-import { COLORES_HILO } from "./escena.js";
-import { Mundo, leerSalida } from "./mundo.js";
-import * as progreso from "./progreso.js";
+//   crearReto(reto, { numero: "2.1", lado: "izquierda" | "derecha", ... })
+import { unirConPreludio, ejecutar, BACKENDS } from "../ejecutar.js";
+import { COLORES_HILO } from "../escena.js";
+import { Mundo, leerSalida } from "../mundo.js";
+import * as progreso from "../progreso.js";
 
 const CAMARA_POR_DEFECTO = { objetivo: [8, 0, 8], posicion: [-10, 18, 30] };
 
-function plantilla(reto, titulo, lado) {
+function plantilla(reto, numero, lado) {
   const seccion = document.createElement("section");
   seccion.className = `diapo reto editor-${lado}`;
   seccion.innerHTML = `
     <header class="reto-cabecera">
       <div class="reto-titulo">
-        <span class="etiqueta ${reto.enVivo ? "en-vivo" : "practica"}">${reto.enVivo ? "En vivo" : "Práctica"}</span>
-        <h2>${titulo}</h2>
-        <span class="estado"></span>
+        <span class="reto-numero">Reto ${numero}</span>
+        <h2>${reto.titulo}</h2>
+        ${reto.enVivo ? `<span class="etiqueta">En vivo</span>` : ""}
+        <span class="estado" hidden>Resuelto</span>
       </div>
       <p class="enunciado">${reto.enunciado}</p>
       <ol class="pistas"></ol>
@@ -24,9 +26,9 @@ function plantilla(reto, titulo, lado) {
         <div class="editor"></div>
         <div class="botones">
           <button class="ejecutar principal" title="Ctrl + Enter">Ejecutar</button>
-          <button class="reiniciar">Reiniciar código</button>
           <button class="pista">Pista</button>
           <button class="ver-solucion">Ver solución</button>
+          <button class="reiniciar">Reiniciar</button>
           <button class="siguiente">Siguiente</button>
         </div>
         <pre class="consola"></pre>
@@ -65,8 +67,8 @@ function escribirConsola(consola, partes) {
 // Velocidad: el control va de 0 a 100 y da de 5 a 2000 bloques por segundo.
 const bloquesPorSegundo = (valor) => Math.round(5 * 400 ** (valor / 100));
 
-export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlSiguiente }) {
-  const el = plantilla(reto, titulo, lado);
+export function crearReto(reto, { numero, lado, escena, preludio, backend, irAlSiguiente }) {
+  const el = plantilla(reto, numero, lado);
   const $ = (selector) => el.querySelector(selector);
   const consola = $(".consola");
   const inicial = reto.mundoInicial ?? [];
@@ -76,7 +78,7 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
   let pistasAbiertas = 0;
 
   function marcarEstado() {
-    $(".estado").textContent = progreso.estaResuelto(reto.id) ? "✓ Resuelto" : "";
+    $(".estado").hidden = !progreso.estaResuelto(reto.id);
   }
 
   function crearEditor() {
@@ -138,10 +140,10 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
     const linea = document.createElement("span");
     if (problema) {
       linea.className = "veredicto mal";
-      linea.textContent = `✗ Todavía no: ${problema}\n`;
+      linea.textContent = `Todavía no. ${problema}`;
     } else {
       linea.className = "veredicto bien";
-      linea.textContent = "✓ ¡Reto resuelto!\n";
+      linea.textContent = "Reto resuelto";
       progreso.marcarResuelto(reto.id);
       marcarEstado();
       document.dispatchEvent(new Event("progreso"));
@@ -155,7 +157,7 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
     const li = document.createElement("li");
     li.innerHTML = reto.pistas[pistasAbiertas++];
     $(".pistas").appendChild(li);
-    $(".pista").textContent = `Pista (${pistasAbiertas}/${reto.pistas.length})`;
+    $(".pista").textContent = `Pista ${pistasAbiertas} de ${reto.pistas.length}`;
     $(".pista").disabled = pistasAbiertas === reto.pistas.length;
   }
 
@@ -190,7 +192,7 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
     escena.cambiarColorPorHilo(activo);
     const nombres = ["main", "1", "2", "3", "4"];
     $(".leyenda").innerHTML = activo
-      ? nombres.map((n, i) => `<span style="--color: ${COLORES_HILO[i]}">${n}</span>`).join("")
+      ? nombres.map((n, i) => `<span class="muestra" style="--color: ${COLORES_HILO[i]}">${n}</span>`).join("")
       : "";
   }
   marcarEstado();

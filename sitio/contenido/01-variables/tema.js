@@ -7,16 +7,15 @@ export default {
 
   teoria: [
     {
-      titulo: "Instalar y crear un proyecto",
+      titulo: "Un proyecto de Cargo",
       texto: `
-        <p>Rust se instala con <b>rustup</b> (rustup.rs). Trae el compilador <code>rustc</code> y <b>Cargo</b>, que crea proyectos, baja librerías, compila y ejecuta.</p>
-        <p><code>cargo check</code> revisa el código sin generar el ejecutable; es lo más rápido para ver errores.</p>
-        <p>Las librerías se llaman <i>crates</i> y se anotan en <code>Cargo.toml</code>.</p>`,
-      codigo: String.raw`// En la terminal:
-//   cargo new mundo      crea la carpeta mundo/
-//   cd mundo
-//   cargo run            compila y ejecuta
-//   cargo check          solo revisa errores
+        <p><code>cargo new mundo</code> crea una carpeta con dos archivos. <code>Cargo.toml</code> tiene el nombre del proyecto, la edición de Rust y las librerías que usa. <code>src/main.rs</code> tiene la función <code>main</code>, donde empieza el programa.</p>
+        <p><code>cargo run</code> compila y ejecuta. Mientras se programa conviene <code>cargo check</code>, que solo busca errores y es mucho más rápido.</p>`,
+      codigo: String.raw`// mundo/Cargo.toml
+//   [package]
+//   name = "mundo"
+//   edition = "2024"
+//   [dependencies]
 
 // mundo/src/main.rs
 fn main() {

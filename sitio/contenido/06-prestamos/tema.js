@@ -31,10 +31,10 @@ let b = &chunk;           // dos lectores: bien
 println!("{} {}", a.len(), b.len());
 
 let mirado = &chunk[0];   // préstamo de lectura
-chunk.push(Bloque::Oro);  // error[E0502]: se cambia mientras se lee
+chunk.push(Bloque::Oro);  // error[E0502]: cambia mientras se lee
 println!("{:?}", mirado);
 
-let capa: &[Bloque] = &chunk[0..16]; // slice: un pedazo, sin copiar`,
+let capa: &[Bloque] = &chunk[0..16]; // slice: pedazo sin copiar`,
     },
   ],
 

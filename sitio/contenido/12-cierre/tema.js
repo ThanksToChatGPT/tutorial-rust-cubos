@@ -21,11 +21,10 @@ export default {
         <p>Este tutorial queda publicado en la página de Paradigmas de Programación, con todos los retos para practicar.</p>`,
     },
     {
-      titulo: "¡Gracias!",
-      clase: "portada",
-      texto: `
-        <p>¿Preguntas?</p>
-        <p class="integrantes">Integrantes: (pendiente)</p>`,
+      tipo: "portada",
+      titulo: "Gracias",
+      subtitulo: "¿Preguntas?",
+      integrantes: ["Integrantes: (pendiente)"],
     },
   ],
 };

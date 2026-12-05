@@ -34,11 +34,24 @@ tutorial-rust/
 | `contenido.js` | Cargar los temas y los `.rs` de cada reto |
 | `verificar.js` | Ayudas para escribir verificadores |
 | `principal.js` | Arma las diapositivas, navegación con teclado, índice, modo proyectar |
-| `teoria.js` | Diapositiva de teoría con el código resaltado (CodeMirror `runMode`) |
-| `reto.js` | Diapositiva de reto: editor, botones, consola, pistas y veredicto |
 | `escena.js` | Mundo 3D: un `InstancedMesh` por tipo de bloque, animación, cámara, coordenadas |
 | `personaje.js` | Personaje de cajas que camina con `mover_personaje` |
 | `progreso.js` | Lo que se guarda en `localStorage` |
+
+## Componentes de diapositiva (`sitio/js/diapositivas/`)
+
+Cada tipo de diapositiva es un componente: una función que recibe los datos de `contenido/` y devuelve `{ elemento, activar?, refrescar? }`. En `contenido/*/tema.js` cada diapositiva dice su `tipo` y `index.js` elige el componente; sin `tipo` es teoría.
+
+| Archivo | `tipo` | Qué muestra |
+|---|---|---|
+| `teoria.js` | `teoria` | Título, texto y, si hay, un ejemplo de código |
+| `portada.js` | `portada` | Título grande, subtítulo, datos del curso e integrantes (portada y cierre) |
+| `lineaTiempo.js` | `linea-tiempo` | Un carril por lenguaje con sus hitos y la lista de hitos debajo |
+| `tarjetas.js` | `tarjetas` | Cuadrícula de tarjetas, con comandos copiables y una tarjeta destacada opcional |
+| `reto.js` | (los retos) | Editor, botones, consola, pistas, veredicto y mundo 3D |
+| `comun.js` | | Piezas compartidas: crear un elemento, código Rust con colores, comandos con botón de copiar |
+
+Para agregar un tipo nuevo se escribe su archivo y se agrega una línea en `COMPONENTES` de `index.js`.
 
 Los primeros cuatro (`mundo.js`, `ejecutar.js`, `contenido.js`, `verificar.js`) no tocan la página, por eso también los usa `pruebas/probar_retos.mjs` desde Node.
 

@@ -252,7 +252,7 @@ export class Escena {
     if (choque) {
       const capa = Object.values(this.capas).find((c) => c.mesh === choque.object);
       const b = capa.bloques[choque.instanceId];
-      const hilo = b.hilo > 0 ? ` · hilo ${b.hilo}` : "";
+      const hilo = b.hilo > 0 ? `, hilo ${b.hilo}` : "";
       this.alInformar?.(`(${b.x}, ${b.y}, ${b.z}) ${b.tipo}${hilo}`);
       return;
     }

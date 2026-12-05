@@ -2,8 +2,7 @@
 import { cargarTemas, cargarPreludio } from "./contenido.js";
 import { BACKENDS } from "./ejecutar.js";
 import { Escena } from "./escena.js";
-import { crearTeoria } from "./teoria.js";
-import { crearReto } from "./reto.js";
+import { crearDiapositiva, crearReto } from "./diapositivas/index.js";
 import * as progreso from "./progreso.js";
 
 const temas = await cargarTemas();
@@ -16,21 +15,17 @@ let numeroDeReto = 0;
 
 const backend = () => document.querySelector("#backend").value;
 
-// Nombre de un tema con retos según su carpeta: "04-enums" -> "Tema 4 · Enums...".
-function nombreDe(tema) {
-  return tema.retos ? `Tema ${parseInt(tema.carpeta, 10)} · ${tema.titulo}` : tema.titulo;
-}
-
 for (const tema of temas) {
-  const nombre = nombreDe(tema);
+  // Los temas con retos llevan número, sacado de la carpeta: "04-enums" es el tema 4.
+  const numero = tema.retos ? parseInt(tema.carpeta, 10) : null;
+  const datosTema = { numero, titulo: tema.titulo };
   for (const diapo of tema.teoria ?? []) {
-    diapos.push({ ...crearTeoria(diapo, tema.retos ? nombre : ""), tema: nombre, titulo: diapo.titulo });
+    diapos.push({ ...crearDiapositiva(diapo), tema: datosTema, titulo: diapo.titulo });
   }
   (tema.retos ?? []).forEach((reto, i) => {
-    const titulo = `Reto ${parseInt(tema.carpeta, 10)}.${i + 1} · ${reto.titulo}`;
     const lado = numeroDeReto++ % 2 === 0 ? "izquierda" : "derecha"; // el editor alterna de lado
-    const creado = crearReto(reto, { titulo, lado, escena, preludio, backend, irAlSiguiente: () => ir(actual + 1) });
-    diapos.push({ ...creado, tema: nombre, titulo, reto });
+    const creado = crearReto(reto, { numero: `${numero}.${i + 1}`, lado, escena, preludio, backend, irAlSiguiente: () => ir(actual + 1) });
+    diapos.push({ ...creado, tema: datosTema, titulo: reto.titulo, reto, numeroReto: `${numero}.${i + 1}` });
   });
 }
 diapos.forEach((d) => contenedor.appendChild(d.elemento));
@@ -39,7 +34,13 @@ function ir(indice) {
   actual = Math.max(0, Math.min(diapos.length - 1, indice));
   diapos.forEach((d, i) => d.elemento.classList.toggle("activa", i === actual));
   diapos[actual].activar?.();
-  document.querySelector("#contador").textContent = `${actual + 1} / ${diapos.length}`;
+  const { tema } = diapos[actual];
+  document.querySelector("#tema-numero").textContent = tema.numero === null ? "" : `Tema ${tema.numero}`;
+  document.querySelector("#tema-titulo").textContent = tema.titulo;
+  document.querySelector("#contador").textContent = `${actual + 1} de ${diapos.length}`;
+  document.querySelector("#avance span").style.width = `${((actual + 1) / diapos.length) * 100}%`;
+  document.querySelector("#anterior").disabled = actual === 0;
+  document.querySelector("#siguiente").disabled = actual === diapos.length - 1;
   history.replaceState(null, "", `#${actual + 1}`);
 }
 
@@ -49,23 +50,28 @@ function armarIndice() {
   const lista = document.querySelector("#indice-lista");
   lista.innerHTML = "";
   let temaAnterior = null;
+  let grupo = null;
   diapos.forEach((d, i) => {
     if (d.tema !== temaAnterior) {
+      grupo = document.createElement("section");
       const h = document.createElement("h3");
-      h.textContent = d.tema;
-      lista.appendChild(h);
+      h.innerHTML = d.tema.numero === null ? d.tema.titulo : `<span>${d.tema.numero}</span>${d.tema.titulo}`;
+      grupo.appendChild(h);
+      lista.appendChild(grupo);
       temaAnterior = d.tema;
     }
     const boton = document.createElement("button");
-    const marca = d.reto ? (progreso.estaResuelto(d.reto.id) ? " ✓" : "") : "";
-    boton.textContent = d.titulo + marca;
     boton.className = d.reto ? "es-reto" : "";
-    if (d.reto?.enVivo) boton.classList.add("en-vivo");
+    boton.classList.toggle("actual", i === actual);
+    boton.innerHTML = d.reto ? `<span class="numero">Reto ${d.numeroReto}</span>${d.titulo}` : d.titulo;
+    const enVivo = d.reto?.enVivo ? `<span class="etiqueta">En vivo</span>` : "";
+    const resuelto = d.reto && progreso.estaResuelto(d.reto.id) ? `<span class="estado">Resuelto</span>` : "";
+    if (enVivo || resuelto) boton.insertAdjacentHTML("beforeend", `<span class="marcas">${enVivo}${resuelto}</span>`);
     boton.onclick = () => {
       cerrarIndice();
       ir(i);
     };
-    lista.appendChild(boton);
+    grupo.appendChild(boton);
   });
 }
 
@@ -79,6 +85,7 @@ const cerrarIndice = () => document.querySelector("#indice").close();
 
 function cambiarProyectar(activo) {
   document.body.classList.toggle("proyectar", activo);
+  document.querySelector("#proyectar").setAttribute("aria-pressed", activo);
   progreso.guardarOpcion("proyectar", activo);
   diapos.forEach((d) => d.refrescar?.());
 }
@@ -128,7 +135,7 @@ document.querySelector("#proyectar").onclick = () => cambiarProyectar(!document.
 function contarResueltos() {
   const retos = diapos.filter((d) => d.reto);
   const hechos = retos.filter((d) => progreso.estaResuelto(d.reto.id)).length;
-  document.querySelector("#resueltos").textContent = `${hechos} / ${retos.length} retos`;
+  document.querySelector("#resueltos").textContent = `${hechos} de ${retos.length} retos resueltos`;
 }
 document.addEventListener("progreso", contarResueltos);
 contarResueltos();

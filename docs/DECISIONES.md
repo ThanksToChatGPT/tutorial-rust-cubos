@@ -69,3 +69,19 @@ El programa corre completo en el servidor y la página recibe la lista de accion
 ## Texturas y personaje con nombres fijos
 
 Cada tipo de bloque usa `texturas/<nombre>.png` (en minúscula). Pasto y Madera tienen caras distintas: `pasto_arriba`, `pasto_lado`, `madera_arriba`, `madera_lado`; la tabla está en `escena.js` (`CARAS`). El personaje usa `personaje/cara.png`, `cabeza.png`, `torso.png`, `brazo.png` y `pierna.png`, una imagen por parte del cuerpo, más fácil de reemplazar que un atlas.
+
+## Servidor propio escrito en Rust
+
+El servidor (`servidor/src/main.rs`) está hecho en Rust con `tiny_http` y `serde_json`, unas 150 líneas. Recibe el mismo JSON que el Playground y responde con los mismos campos (`success`, `exitDetail`, `stdout`, `stderr`), así la página no distingue entre los dos. Compila con `rustc` directo, sin Cargo, porque es más rápido para un solo archivo. El archivo se llama `src/main.rs` para que los errores digan lo mismo que en el Playground.
+
+## Aislamiento con dos contenedores
+
+Para que el código de los estudiantes no tenga internet, el contenedor que compila y ejecuta (`ejecutor`) vive en una red interna de Docker sin salida. Un nginx (`entrada`) está en esa red y en la normal, y solo reenvía el puerto 8080. Un contenedor sin red no puede publicar puertos, por eso hacen falta los dos. Además el ejecutor corre como usuario sin privilegios, con el disco de solo lectura (salvo `/tmp`), sin capacidades, con 1 GB de memoria y 256 procesos como máximo.
+
+## Límites por programa
+
+Cada programa corre con `timeout 5` y `prlimit --as` de 512 MB. La salida se lee hasta 1 MB; si el programa sigue escribiendo, se cierra el pipe y el programa termina. Compilar tiene 20 s.
+
+## No se precompila el preludio
+
+Con `rustc` directo, compilar y correr un reto con el preludio tarda unos 0,5 s en el servidor propio (en el Playground unos 2 s). No vale la pena la complejidad de compilar el preludio aparte como librería.

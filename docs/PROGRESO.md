@@ -9,7 +9,7 @@
 | 1 | Estructura, documentación, preludio, backend del Playground y reto de la fila de 64 de punta a punta | Hecho |
 | 2 | Página de diapositivas, editor que alterna de lado, mundo 3D, pistas | Hecho |
 | 3 | Retos 1, 2, 4, 5 y 10 completos | Hecho |
-| 4 | Servidor propio en Docker | Pendiente |
+| 4 | Servidor propio en Docker | Hecho |
 | 5 | Resto de los retos y diapositiva de Horizon | Pendiente |
 | 6 | Personaje, modo para proyectar, revisión de que el código sea simple | Pendiente |
 
@@ -42,11 +42,23 @@ Probado:
 - A mano en el navegador: torre (escribiendo `mut` y Ctrl + Enter), capas (primero se ve el E0004 en la consola, luego se escribe el brazo de `Lava`) y la pirámide con colores por hilo.
 - Se quitaron las ligaduras de la fuente del editor: `>=` y `->` se veían como un solo símbolo.
 
+## Etapa 4
+
+Quedó `servidor/` con el servidor en Rust, su `Dockerfile`, `compose.yaml` (ejecutor en red interna más nginx) y `nginx.conf`. Se levanta con `docker compose up -d --build` y escucha en http://localhost:8080/execute.
+
+Probado:
+
+- `node pruebas/probar_retos.mjs local`: los 9 retos dan OK, cada uno en unos 0,5 s.
+- Sin red: un `TcpStream::connect("1.1.1.1:80")` da "Network is unreachable".
+- Un `loop {}` se corta a los 5 s; un `vec![1; 2_000_000_000]` falla por memoria; un `println!` infinito se corta en 1 MB.
+- El E0384 sale con el mismo formato que en el Playground.
+- Desde la página, eligiendo "Servidor propio", el reto 5.1 muestra el E0382 (CORS funciona).
+
 ## Problemas abiertos
 
 - El PDF `12_Lineamientos_Presentacion .pdf` no está en `Presentacion/`. Usamos el resumen de `Tutorial_Rust_Lineamientos.md`.
-- No hay Rust instalado en el equipo; todo se prueba con el Playground. Docker está instalado pero Docker Desktop estaba apagado.
+- No hay Rust instalado en el equipo; se prueba con el Playground y con el servidor propio en Docker.
 
 ## Siguiente paso
 
-Etapa 4: servidor propio en Docker con la misma API del Playground.
+Etapa 5: temas 3, 6, 7, 8 y 9, la diapositiva de Horizon y el cierre.

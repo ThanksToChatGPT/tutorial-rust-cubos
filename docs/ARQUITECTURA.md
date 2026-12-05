@@ -41,3 +41,12 @@ tutorial-rust/
 | `progreso.js` | Lo que se guarda en `localStorage` |
 
 Los primeros cuatro (`mundo.js`, `ejecutar.js`, `contenido.js`, `verificar.js`) no tocan la página, por eso también los usa `pruebas/probar_retos.mjs` desde Node.
+
+## Servidor propio
+
+```
+página --POST /execute--> nginx "entrada" (puerto 8080) --> "ejecutor" (red interna, sin internet)
+                                                            rustc src/main.rs -> timeout 5 prlimit ./programa
+```
+
+`servidor/src/main.rs` atiende cada pedido en un hilo, escribe el código en `/tmp/trabajo-N/src/main.rs`, compila, ejecuta con límites, responde y borra la carpeta.

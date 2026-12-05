@@ -1,0 +1,26 @@
+# El ejecutor compila y corre el código. Vive en una red interna, sin salida
+# a internet; "entrada" es un nginx que solo reenvía el puerto 8080 hacia él.
+services:
+  ejecutor:
+    build: .
+    networks: [interna]
+    mem_limit: 1g
+    pids_limit: 256
+    read_only: true
+    tmpfs: ["/tmp:exec,size=512m"] # el programa compilado se ejecuta desde /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  entrada:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: [interna, externa]
+    depends_on: [ejecutor]
+    restart: unless-stopped
+
+networks:
+  interna:
+    internal: true
+  externa: {}

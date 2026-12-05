@@ -8,6 +8,31 @@ function pisoAjedrez() {
   return lista;
 }
 
+// Lomas de 10 × 10 para el reto del personaje: columnas de tierra con pasto arriba.
+const alturaLoma = (x, z) => 1 + ((x * 3 + z * 5) % 4);
+
+function lomas() {
+  const lista = [];
+  for (let x = 0; x < 10; x++)
+    for (let z = 0; z < 10; z++) {
+      const alto = alturaLoma(x, z);
+      for (let y = 0; y < alto; y++) lista.push([x, y, z, y === alto - 1 ? "Pasto" : "Tierra"]);
+    }
+  return lista;
+}
+
+// El personaje debe pasar por x = 0..9 en z = 4, parado sobre el suelo.
+function caminoSobreElSuelo(salida) {
+  const pasos = salida.acciones.filter((a) => a.tipo === "personaje");
+  if (pasos.length !== 10) return `El personaje debería moverse 10 veces y se movió ${pasos.length}.`;
+  for (const [x, paso] of pasos.entries()) {
+    const suelo = alturaLoma(x, 4);
+    if (paso.x !== x || paso.z !== 4) return `El paso ${x + 1} debería ir a x = ${x}, z = 4.`;
+    if (paso.y !== suelo) return `En x = ${x} el personaje quedó en y = ${paso.y}, pero el suelo está en y = ${suelo}.`;
+  }
+  return null;
+}
+
 export default {
   titulo: "Control de flujo como expresiones",
   minutos: 2,
@@ -79,6 +104,20 @@ let suelo = loop {
       ],
       camara: { objetivo: [8, 0, 8], posicion: [-6, 16, 26] },
       verificar: (mundo) => exactamente(mundo, pisoAjedrez()),
+    },
+    {
+      id: "aterrizar",
+      titulo: "El personaje camina sobre las lomas",
+      archivo: "aterrizar",
+      mundoInicial: lomas(),
+      enunciado: `El personaje tiene que cruzar las lomas por z = 4, de x = 0 a x = 9, parado siempre sobre el suelo. Ahora va flotando a la altura 20. Para cada x, usa un <code>loop</code> que baje desde y = 20 hasta encontrar un bloque y devuelva con <code>break</code> la altura donde se puede parar.`,
+      pistas: [
+        "<code>bloque_en(x, y, z).is_some()</code> es <code>true</code> si en esa posición hay un bloque.",
+        "Empieza con <code>let mut y = 20;</code> y dentro del <code>loop</code> baja con <code>y -= 1</code>. Cuando encuentres un bloque, el personaje se para justo encima: <code>y + 1</code>.",
+        "<code>let suelo = loop { if bloque_en(x, y, 4).is_some() { break y + 1; } y -= 1; };</code>",
+      ],
+      camara: { objetivo: [5, 2, 5], posicion: [5, 12, 22] },
+      verificar: (mundo, texto, salida) => caminoSobreElSuelo(salida),
     },
   ],
 };

@@ -85,3 +85,15 @@ Cada programa corre con `timeout 5` y `prlimit --as` de 512 MB. La salida se lee
 ## No se precompila el preludio
 
 Con `rustc` directo, compilar y correr un reto con el preludio tarda unos 0,5 s en el servidor propio (en el Playground unos 2 s). No vale la pena la complejidad de compilar el preludio aparte como librería.
+
+## Retos en vivo y de práctica
+
+Marcamos 4 retos en vivo (2.1, 4.1, 5.1 y 10.1): uno básico, el `match` exhaustivo, ownership y concurrencia, que son lo que más distingue a Rust. Los demás quedan para practicar después de la clase. Un tema puede tener varios retos (el 2 tiene cuatro y el 10 tres).
+
+## El personaje camina antes de seguir
+
+Cuando la cola de acciones llega a un `mover_personaje`, la escena se detiene hasta que el personaje llega (camina a 6 bloques por segundo). Si no, con la velocidad normal de la animación todos los movimientos pasarían en un instante. "Saltar animación" no espera.
+
+## Diapositiva de Horizon con datos de su página
+
+Lo que dice sobre Horizon sale de playhorizon.dev (diciembre de 2026). Su página no explica por qué eligieron Rust ni cómo usan hilos, así que la diapositiva "¿Por qué Rust sirve para algo así?" lo dice y presenta las razones como nuestra lectura, conectadas con los temas del tutorial.

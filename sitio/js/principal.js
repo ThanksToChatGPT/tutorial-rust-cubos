@@ -16,16 +16,15 @@ let numeroDeReto = 0;
 
 const backend = () => document.querySelector("#backend").value;
 
-// Nombre de un tema según su carpeta: "04-enums" -> "Tema 4 · Enums...".
+// Nombre de un tema con retos según su carpeta: "04-enums" -> "Tema 4 · Enums...".
 function nombreDe(tema) {
-  const numero = parseInt(tema.carpeta, 10);
-  return numero > 0 ? `Tema ${numero} · ${tema.titulo}` : tema.titulo;
+  return tema.retos ? `Tema ${parseInt(tema.carpeta, 10)} · ${tema.titulo}` : tema.titulo;
 }
 
 for (const tema of temas) {
   const nombre = nombreDe(tema);
   for (const diapo of tema.teoria ?? []) {
-    diapos.push({ ...crearTeoria(diapo, tema.carpeta.startsWith("00") ? "" : nombre), tema: nombre, titulo: diapo.titulo });
+    diapos.push({ ...crearTeoria(diapo, tema.retos ? nombre : ""), tema: nombre, titulo: diapo.titulo });
   }
   (tema.retos ?? []).forEach((reto, i) => {
     const titulo = `Reto ${parseInt(tema.carpeta, 10)}.${i + 1} · ${reto.titulo}`;

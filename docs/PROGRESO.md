@@ -10,7 +10,7 @@
 | 2 | Página de diapositivas, editor que alterna de lado, mundo 3D, pistas | Hecho |
 | 3 | Retos 1, 2, 4, 5 y 10 completos | Hecho |
 | 4 | Servidor propio en Docker | Hecho |
-| 5 | Resto de los retos y diapositiva de Horizon | Pendiente |
+| 5 | Resto de los retos y diapositiva de Horizon | Hecho |
 | 6 | Personaje, modo para proyectar, revisión de que el código sea simple | Pendiente |
 
 ## Etapa 1
@@ -54,6 +54,18 @@ Probado:
 - El E0384 sale con el mismo formato que en el Playground.
 - Desde la página, eligiendo "Servidor propio", el reto 5.1 muestra el E0382 (CORS funciona).
 
+## Etapa 5
+
+Temas nuevos: 3 (tres casas con `struct Pos` e `impl`), 6 (columnas, E0502), 7 (colocar arena solo donde hay aire, con `Result` y `bloque_en`), 8 (torre, árbol y pirámide con un trait, E0046) y 9 (esfera de nieve con `filter` y una closure). Se agregó el reto 2.4, donde el personaje cruza unas lomas con un `loop` que devuelve la altura del suelo; la escena ahora espera a que el personaje termine de caminar antes de seguir con la cola. También quedaron las diapositivas de Horizon (dos), lo que quedó por fuera, recursos para seguir y el cierre.
+
+Retos en vivo para la clase (4): 2.1 fila, 4.1 lava, 5.1 escalera y 10.1 pirámide. El resto (11) son de práctica. Hay 37 diapositivas.
+
+Probado:
+
+- `node pruebas/probar_retos.mjs playground` y `... local`: los 15 retos dan OK en los dos backends.
+- En el navegador: la esfera (escrita con números sueltos, que antes daba E0689; se arregló poniendo constantes `i32` en los rangos), el personaje caminando y las dos diapositivas de Horizon.
+- Los datos de Horizon salen de playhorizon.dev (página principal, benchmarks, FAQ y "how Horizon is built"). El sitio no dice por qué eligieron Rust ni cómo usan la concurrencia; la segunda diapositiva lo aclara y lo presenta como nuestra lectura.
+
 ## Problemas abiertos
 
 - El PDF `12_Lineamientos_Presentacion .pdf` no está en `Presentacion/`. Usamos el resumen de `Tutorial_Rust_Lineamientos.md`.
@@ -61,4 +73,4 @@ Probado:
 
 ## Siguiente paso
 
-Etapa 5: temas 3, 6, 7, 8 y 9, la diapositiva de Horizon y el cierre.
+Etapa 6: revisar el modo para proyectar, revisar que el código sea simple y poner los nombres de los integrantes.

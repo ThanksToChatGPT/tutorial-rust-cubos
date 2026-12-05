@@ -58,13 +58,6 @@ button.principal {
   font-weight: bold;
 }
 
-/* Sin ligaduras: que ">=" y "->" se vean como se escriben. */
-code,
-pre,
-.CodeMirror pre.CodeMirror-line {
-  font-variant-ligatures: none;
-}
-
 code {
   font-family: "Cascadia Code", Consolas, monospace;
   background: #ffffff14;
@@ -481,4 +474,13 @@ code {
 
 .cm-s-tutorial .cm-operator {
   color: #89ddff;
+}
+
+/* Sin ligaduras: que ">=" y "->" se vean como se escriben. Va al final
+   porque la propiedad "font" de las reglas de arriba la reinicia. */
+code,
+.codigo,
+.consola,
+.CodeMirror pre.CodeMirror-line {
+  font-variant-ligatures: none;
 }

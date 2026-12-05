@@ -153,15 +153,20 @@ export class Escena {
   }
 
   saltar() {
-    this.aplicar(this.cola.length - this.siguiente);
+    this.aplicar(this.cola.length - this.siguiente, false);
   }
 
-  aplicar(cuantas) {
+  // Aplica hasta "cuantas" acciones. Si el personaje se mueve, por defecto se
+  // detiene ahí para dejarlo caminar antes de seguir.
+  aplicar(cuantas, esperarAlPersonaje = true) {
     for (let i = 0; i < cuantas && this.siguiente < this.cola.length; i++) {
       const accion = this.cola[this.siguiente++];
       this.mundo.aplicar(accion);
-      if (accion.tipo === "personaje") this.personaje.caminarA(accion);
       this.cambio = true;
+      if (accion.tipo === "personaje") {
+        this.personaje.caminarA(accion);
+        if (esperarAlPersonaje) break;
+      }
     }
     if (this.cola.length > 0 && this.siguiente >= this.cola.length) this.terminarAnimacion();
   }
@@ -177,7 +182,7 @@ export class Escena {
   cuadro(tiempo) {
     const segundos = Math.min((tiempo - this.tiempoAnterior) / 1000, 0.1);
     this.tiempoAnterior = tiempo;
-    if (this.cola.length > 0) {
+    if (this.cola.length > 0 && !this.personaje.destino) {
       this.acumulado += segundos * this.velocidad;
       const cuantas = Math.floor(this.acumulado);
       this.acumulado -= cuantas;

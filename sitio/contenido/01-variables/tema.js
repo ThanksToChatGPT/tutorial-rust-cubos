@@ -49,7 +49,7 @@ fn main() {
     {
       id: "torre",
       titulo: "Una torre de altura ALTURA",
-      enVivo: true,
+      enVivo: false,
       archivo: "torre",
       errorEsperado: "E0384",
       enunciado: `El programa quiere levantar una torre de piedra en (0, 0, 0) con <code>ALTURA</code> bloques, pero no compila. Arréglalo. Luego cambia <code>ALTURA</code> y vuelve a ejecutar.`,

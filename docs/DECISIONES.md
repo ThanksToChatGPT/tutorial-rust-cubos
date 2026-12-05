@@ -1,0 +1,55 @@
+# Decisiones de diseño
+
+Cada decisión en pocas líneas, con el motivo.
+
+## El preludio va después del código del estudiante
+
+La página pega `sitio/rust/preludio.rs` al final del programa del estudiante, no al principio. En Rust el orden de las funciones y los tipos no importa, así que todo funciona igual, y los errores del compilador marcan las mismas líneas que se ven en el editor. No hace falta corregir números de línea. Si al estudiante le falta una llave de cierre, el error puede caer dentro del preludio; es raro y lo aceptamos.
+
+## Nombres que el preludio ocupa
+
+El preludio define `Bloque`, `poner_bloque`, `quitar_bloque`, `bloque_en`, `mover_personaje`, `MUNDO_INICIAL` y el módulo `preludio`. El estudiante no puede usar esos nombres. Todo lo interno (el `HashMap`, el `Mutex`) vive dentro de `mod preludio`, con sus propios `use`, para no chocar con los `use` del estudiante. Las funciones públicas llevan `#[allow(dead_code)]` para que no salgan avisos por las que no se usan.
+
+## Cómo habla el preludio con la página
+
+Cada acción se imprime en la salida estándar como una línea que empieza con `@@`, por ejemplo `@@ poner 3 0 0 Piedra 2`. El último número es el hilo. La página separa esas líneas del resto de lo que imprime el programa. Es lo más simple que funciona igual con el Playground y con el servidor propio, porque los dos solo devuelven texto.
+
+## El mundo dentro del preludio
+
+El preludio guarda el mundo en un `HashMap` detrás de un `Mutex` (con `OnceLock`). Así `bloque_en` puede responder qué hay en una posición y varios hilos pueden poner bloques a la vez. La línea `@@` se imprime con el `Mutex` tomado, de modo que el orden de las líneas es el orden real en que cambió el mundo.
+
+## Qué hilo puso cada bloque
+
+Se toma el número de `std::thread::current().id()` (que se imprime como `ThreadId(3)`) y se le resta 1. El hilo principal queda como 0 y los hilos creados con `spawn` quedan 1, 2, 3... en el orden en que se crearon. Rust no tiene una forma estable de sacar ese número sin pasar por el texto.
+
+## Tope de acciones
+
+Después de 20.000 acciones el preludio imprime `@@ limite 20000` y termina el programa con `process::exit(0)`. Así un ciclo infinito que pone bloques no llena la página. Un ciclo infinito que no pone bloques lo corta el límite de tiempo del backend.
+
+## Mundo inicial de cada reto
+
+Algunos retos empiezan con bloques ya puestos (por ejemplo, para usar `bloque_en`). El reto los declara en `mundoInicial` y la página agrega al final del programa una constante `MUNDO_INICIAL` con esa lista. El preludio la carga la primera vez que se usa el mundo.
+
+## El estudiante escribe `fn main()`
+
+El código del estudiante es un programa de Rust completo, con su `fn main()`. Así puede escribir structs, enums, funciones e hilos donde quiera, y lo que ve es Rust de verdad, igual que en `cargo run`.
+
+## Contenido en archivos aparte
+
+Cada tema es una carpeta en `sitio/contenido/` con un `tema.js` (textos, pistas, verificador) y dos archivos `.rs` por reto (`nombre.inicial.rs` y `nombre.solucion.rs`). El código Rust queda en archivos `.rs` normales, fáciles de editar y de probar. El orden de los temas está en `contenido/indice.js`.
+
+## Verificadores en JavaScript
+
+El verificador de cada reto es una función que recibe el mundo final y devuelve `null` si está bien o un texto con lo que falta. Revisa el resultado, no el código, así el estudiante puede resolver el reto como quiera. Las ayudas comunes (`exactamente`, `caja`) están en `js/verificar.js`.
+
+## La misma lógica en la página y en las pruebas
+
+`mundo.js`, `ejecutar.js`, `contenido.js` y `verificar.js` no tocan el DOM, así que la prueba `pruebas/probar_retos.mjs` los usa tal cual desde Node. Lo que se prueba es lo mismo que corre en la página.
+
+## Librerías guardadas en el sitio
+
+three.js 0.187 (`three.module.js`, `three.core.js` y `OrbitControls.js`) y CodeMirror 5.65 están copiados en `sitio/lib/`, bajados del registro de npm. Elegimos CodeMirror 5 y no el 6 porque el 5 son unos pocos archivos que se cargan con `<script>` sin compilar nada; el 6 necesita empaquetar una docena de módulos.
+
+## Se abre con un servidor estático
+
+Los módulos de JavaScript y las texturas de WebGL no cargan desde `file://` en Chrome, así que el sitio se abre con un servidor estático cualquiera (`python -m http.server`). En GitHub Pages funciona sin cambios.

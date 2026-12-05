@@ -88,6 +88,13 @@ Probado:
 - Reto 10.1 resuelto desde la página con el servidor propio: el veredicto, las pastillas y la leyenda de colores por hilo se ven bien. Sin errores en la consola del navegador.
 - `node pruebas/probar_retos.mjs local`: los 15 retos dan OK.
 
+## Publicación
+
+- Repositorio: https://github.com/ThanksToChatGPT/tutorial-rust-cubos (público).
+- Sitio: https://thankstochatgpt.github.io/tutorial-rust-cubos/, publicado con GitHub Actions desde `sitio/`.
+- Se quitó el modo proyectar: la letra grande quedó como la única.
+- Probado en el sitio publicado: carga las 44 diapositivas, el reto 1.1 da el E0384 con el código inicial y queda resuelto al agregar `mut`, todo contra el Playground.
+
 ## Para presentar el lunes
 
 - Retos en vivo: 2.1, 4.1, 5.1 y 10.1 (diapositiva 37). El índice (tecla I) los marca con "En vivo".

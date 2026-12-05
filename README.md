@@ -2,7 +2,13 @@
 
 Tutorial interactivo de Rust para la sesión práctica de Programación Concurrente (Lenguajes de Programación, UNAL, 2026-2). El estudiante escribe Rust de verdad y ve cómo aparecen los bloques en un mundo 3D.
 
-## Abrir el sitio
+## Sitio publicado
+
+https://thankstochatgpt.github.io/tutorial-rust-cubos/
+
+Se actualiza solo cada vez que se sube algo a `main` (flujo `.github/workflows/pages.yml`, que publica la carpeta `sitio/`). Compila en el Rust Playground oficial.
+
+## Abrir el sitio en el computador
 
 El sitio son archivos estáticos, pero necesita un servidor web porque el navegador no carga módulos ni texturas desde `file://`. Desde esta carpeta:
 

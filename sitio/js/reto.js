@@ -1,5 +1,6 @@
 // Diapositiva de un reto: enunciado, editor, consola, pistas y mundo 3D.
 import { unirConPreludio, ejecutar, BACKENDS } from "./ejecutar.js";
+import { COLORES_HILO } from "./escena.js";
 import { Mundo, leerSalida } from "./mundo.js";
 import * as progreso from "./progreso.js";
 
@@ -37,6 +38,7 @@ function plantilla(reto, titulo, lado) {
           <label>Velocidad <input type="range" class="velocidad" min="0" max="100"></label>
           <button class="saltar">Saltar animación</button>
           <label><input type="checkbox" class="por-hilo"> Color por hilo</label>
+          <span class="leyenda"></span>
         </div>
       </div>
     </div>`;
@@ -181,7 +183,16 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
     escena.velocidad = bloquesPorSegundo(+e.target.value);
     progreso.guardarOpcion("velocidad", +e.target.value);
   };
-  $(".por-hilo").onchange = (e) => escena.cambiarColorPorHilo(e.target.checked);
+  $(".por-hilo").onchange = (e) => colorearPorHilo(e.target.checked);
+
+  function colorearPorHilo(activo) {
+    $(".por-hilo").checked = activo;
+    escena.cambiarColorPorHilo(activo);
+    const nombres = ["main", "hilo 1", "hilo 2", "hilo 3", "hilo 4"];
+    $(".leyenda").innerHTML = activo
+      ? nombres.map((n, i) => `<span style="--color: ${COLORES_HILO[i]}">${n}</span>`).join("")
+      : "";
+  }
   marcarEstado();
 
   // Se llama cada vez que la diapositiva se muestra.
@@ -191,8 +202,7 @@ export function crearReto(reto, { titulo, lado, escena, preludio, backend, irAlS
     const velocidad = progreso.opcion("velocidad", 50);
     $(".velocidad").value = velocidad;
     escena.velocidad = bloquesPorSegundo(velocidad);
-    $(".por-hilo").checked = Boolean(reto.colorPorHilo);
-    escena.cambiarColorPorHilo(Boolean(reto.colorPorHilo));
+    colorearPorHilo(Boolean(reto.colorPorHilo));
     escena.montar($(".lienzo"), (texto) => ($(".coordenadas").textContent = texto));
     escena.mirar(reto.camara ?? CAMARA_POR_DEFECTO);
     escena.mostrar(ultimoMundo);

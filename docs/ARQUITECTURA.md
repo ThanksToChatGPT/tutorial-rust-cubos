@@ -33,7 +33,6 @@ tutorial-rust/
 | `ejecutar.js` | Unir con el preludio y llamar al backend |
 | `contenido.js` | Cargar los temas y los `.rs` de cada reto |
 | `verificar.js` | Ayudas para escribir verificadores |
-
 | `principal.js` | Arma las diapositivas, navegación con teclado, índice, modo proyectar |
 | `teoria.js` | Diapositiva de teoría con el código resaltado (CodeMirror `runMode`) |
 | `reto.js` | Diapositiva de reto: editor, botones, consola, pistas y veredicto |

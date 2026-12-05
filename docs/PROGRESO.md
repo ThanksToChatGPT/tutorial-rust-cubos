@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Estructura, documentación, preludio, backend del Playground y reto de la fila de 64 de punta a punta | Hecho |
 | 2 | Página de diapositivas, editor que alterna de lado, mundo 3D, pistas | Hecho |
-| 3 | Retos 1, 2, 4, 5 y 10 completos | Pendiente |
+| 3 | Retos 1, 2, 4, 5 y 10 completos | Hecho |
 | 4 | Servidor propio en Docker | Pendiente |
 | 5 | Resto de los retos y diapositiva de Horizon | Pendiente |
 | 6 | Personaje, modo para proyectar, revisión de que el código sea simple | Pendiente |
@@ -31,6 +31,17 @@ Quedó la página: `index.html`, `css/estilos.css`, `js/principal.js` (diapositi
 
 Probado en el navegador (1366 × 768): la portada, la teoría con código resaltado, el índice con la tecla I, y el reto de la fila resuelto desde la página contra el Playground (compila, anima los 64 bloques, marca "Resuelto" y lo guarda). Si el navegador tiene la pestaña en segundo plano, la animación se pausa y el veredicto sale cuando vuelve a verse; es normal.
 
+## Etapa 3
+
+Temas con teoría y retos: 1 (torre, E0384), 2 (fila, muro, piso de ajedrez), 4 (capas con lava, E0004), 5 (escalera con oro, E0382) y 10, concurrencia, con tres retos: pirámide con 4 hilos y `Arc<Mutex>` (E0373 por falta de `move`), colina con un `Vec` compartido (E0382) y torre con un canal `mpsc`.
+
+Probado:
+
+- `node pruebas/probar_retos.mjs playground`: los 9 retos dan OK (la solución pasa el verificador y el código inicial da el error esperado o no pasa).
+- En la pirámide, tres ejecuciones dieron 64, 23 y 107 tramos seguidos del mismo hilo: el orden cambia de verdad.
+- A mano en el navegador: torre (escribiendo `mut` y Ctrl + Enter), capas (primero se ve el E0004 en la consola, luego se escribe el brazo de `Lava`) y la pirámide con colores por hilo.
+- Se quitaron las ligaduras de la fuente del editor: `>=` y `->` se veían como un solo símbolo.
+
 ## Problemas abiertos
 
 - El PDF `12_Lineamientos_Presentacion .pdf` no está en `Presentacion/`. Usamos el resumen de `Tutorial_Rust_Lineamientos.md`.
@@ -38,4 +49,4 @@ Probado en el navegador (1366 × 768): la portada, la teoría con código resalt
 
 ## Siguiente paso
 
-Etapa 3: retos de los temas 1, 2, 4, 5 y 10 con su teoría.
+Etapa 4: servidor propio en Docker con la misma API del Playground.

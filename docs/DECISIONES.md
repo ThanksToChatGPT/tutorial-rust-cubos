@@ -105,10 +105,18 @@ Después de la primera versión, el grupo pidió que se viera menos genérico. C
 - Se quitó el subtítulo "Tema N" que se repetía en cada diapositiva; ahora el tema actual se ve una sola vez en la barra de arriba, junto con una barra de avance.
 - Sin símbolos de texto (✓, ✗, ☰, ■, ·, flechas). El estado "Resuelto" y "En vivo" son pastillas con color, las flechas de la barra son íconos SVG y los cuadros de la leyenda son cajas de CSS.
 - Paleta más sobria: fondo casi negro, paneles un poco más claros y el naranja solo para lo importante (botón Ejecutar, número de tema y reto, tarjeta de concurrencia).
-- La letra crece con el ancho de la pantalla (`clamp` con `vw`), así se ve igual de proporcionada en 1366 y en 1920 píxeles. En modo proyectar las diapositivas con muchas tarjetas bajan un poco la letra para caber.
+- La letra crece con el ancho de la pantalla (`clamp` con `vw`), así se ve igual de proporcionada en 1366 y en 1920 píxeles. Las diapositivas con muchas tarjetas bajan un poco la letra para caber.
 - Seguimos con las fuentes del sistema, sin descargar fuentes.
 
 ## Introducción antes de los temas
 
 Antes del tema 1 hay dos bloques nuevos: "Introducción" (línea de tiempo de C, C++ y Rust; por qué Rust; dónde se usa; cómo es el lenguaje, con la concurrencia destacada) e "Instalar y empezar" (comandos de rust-lang.org/tools/install por sistema operativo, rustup y Cargo, y el editor). La diapositiva de instalación marca la tarjeta del sistema operativo de quien la mira, igual que hace la página oficial. Los datos salen de rust-lang.org, del Rust Book, de la encuesta de Stack Overflow 2025 y de los blogs de Google, Microsoft y Chromium sobre errores de memoria.
+
+## Sin modo proyectar
+
+El tutorial se va a ver casi siempre en un proyector, así que el tamaño grande de letra quedó como el único. Se quitaron el botón "Proyectar" y la tecla P.
+
+## Publicación en GitHub Pages
+
+El repositorio tiene un flujo de GitHub Actions (`.github/workflows/pages.yml`) que publica la carpeta `sitio/` cada vez que se sube algo a `main`. En la página publicada el código se compila en el Rust Playground oficial, que es la opción por defecto. El selector sigue ofreciendo el servidor propio para quien lo tenga corriendo en su computador.
 

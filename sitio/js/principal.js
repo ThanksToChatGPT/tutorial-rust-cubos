@@ -9,7 +9,7 @@ const temas = await cargarTemas();
 const preludio = await cargarPreludio();
 const escena = new Escena();
 const contenedor = document.querySelector("#diapositivas");
-const diapos = []; // { elemento, activar?, refrescar?, tema, titulo, reto? }
+const diapos = []; // { elemento, activar?, tema, titulo, reto? }
 let actual = 0;
 let numeroDeReto = 0;
 
@@ -81,16 +81,7 @@ function abrirIndice() {
 }
 const cerrarIndice = () => document.querySelector("#indice").close();
 
-// --- Modo para proyectar: letra más grande ---
-
-function cambiarProyectar(activo) {
-  document.body.classList.toggle("proyectar", activo);
-  document.querySelector("#proyectar").setAttribute("aria-pressed", activo);
-  progreso.guardarOpcion("proyectar", activo);
-  diapos.forEach((d) => d.refrescar?.());
-}
-
-// --- Teclado: flechas para pasar, I para el índice, P para proyectar ---
+// --- Teclado: flechas para pasar, I para el índice ---
 
 function escribiendo() {
   const activo = document.activeElement;
@@ -110,7 +101,6 @@ document.addEventListener("keydown", (e) => {
     Home: () => ir(0),
     End: () => ir(diapos.length - 1),
     i: abrirIndice,
-    p: () => cambiarProyectar(!document.body.classList.contains("proyectar")),
   };
   const accion = teclas[e.key];
   if (accion) {
@@ -130,7 +120,6 @@ document.querySelector("#anterior").onclick = () => ir(actual - 1);
 document.querySelector("#siguiente").onclick = () => ir(actual + 1);
 document.querySelector("#abrir-indice").onclick = abrirIndice;
 document.querySelector("#cerrar-indice").onclick = cerrarIndice;
-document.querySelector("#proyectar").onclick = () => cambiarProyectar(!document.body.classList.contains("proyectar"));
 
 function contarResueltos() {
   const retos = diapos.filter((d) => d.reto);
@@ -140,5 +129,4 @@ function contarResueltos() {
 document.addEventListener("progreso", contarResueltos);
 contarResueltos();
 
-cambiarProyectar(progreso.opcion("proyectar", false));
 ir(parseInt(location.hash.slice(1), 10) - 1 || 0);

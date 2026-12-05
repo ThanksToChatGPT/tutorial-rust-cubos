@@ -210,5 +210,5 @@ export function crearReto(reto, { numero, lado, escena, preludio, backend, irAlS
     escena.mostrar(ultimoMundo);
   }
 
-  return { elemento: el, activar, refrescar: () => editor?.refresh() };
+  return { elemento: el, activar };
 }

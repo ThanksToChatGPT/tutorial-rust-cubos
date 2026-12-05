@@ -33,14 +33,14 @@ tutorial-rust/
 | `ejecutar.js` | Unir con el preludio y llamar al backend |
 | `contenido.js` | Cargar los temas y los `.rs` de cada reto |
 | `verificar.js` | Ayudas para escribir verificadores |
-| `principal.js` | Arma las diapositivas, navegación con teclado, índice, modo proyectar |
+| `principal.js` | Arma las diapositivas, navegación con teclado, índice, selector de backend |
 | `escena.js` | Mundo 3D: un `InstancedMesh` por tipo de bloque, animación, cámara, coordenadas |
 | `personaje.js` | Personaje de cajas que camina con `mover_personaje` |
 | `progreso.js` | Lo que se guarda en `localStorage` |
 
 ## Componentes de diapositiva (`sitio/js/diapositivas/`)
 
-Cada tipo de diapositiva es un componente: una función que recibe los datos de `contenido/` y devuelve `{ elemento, activar?, refrescar? }`. En `contenido/*/tema.js` cada diapositiva dice su `tipo` y `index.js` elige el componente; sin `tipo` es teoría.
+Cada tipo de diapositiva es un componente: una función que recibe los datos de `contenido/` y devuelve `{ elemento, activar? }`. En `contenido/*/tema.js` cada diapositiva dice su `tipo` y `index.js` elige el componente; sin `tipo` es teoría.
 
 | Archivo | `tipo` | Qué muestra |
 |---|---|---|

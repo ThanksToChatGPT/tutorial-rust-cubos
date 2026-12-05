@@ -14,11 +14,7 @@
   --mal: #f2706b;
   --aviso: #e5b85c;
   --mono: "Cascadia Code", Consolas, "SF Mono", monospace;
-  /* La letra crece con la pantalla; el modo proyectar la agranda más. */
-  --letra: clamp(14px, 1.05vw, 20px);
-}
-
-body.proyectar {
+  /* La letra crece con el ancho de la pantalla; está pensada para proyectar. */
   --letra: clamp(18px, 1.45vw, 28px);
 }
 
@@ -201,11 +197,6 @@ kbd {
   color: var(--suave);
 }
 
-#proyectar[aria-pressed="true"] {
-  color: var(--acento);
-  background: #e8743b1a;
-}
-
 .navegacion {
   display: flex;
   align-items: center;
@@ -260,9 +251,9 @@ kbd {
   font-size: 1.15em;
 }
 
-/* Al proyectar, las diapositivas con mucho contenido bajan un poco la letra. */
-.proyectar .tarjetas,
-.proyectar .linea-tiempo {
+/* Las diapositivas con mucho contenido bajan un poco la letra. */
+.tarjetas,
+.linea-tiempo {
   font-size: 0.95em;
   padding: 1.6em 3em;
 }
@@ -323,14 +314,8 @@ kbd {
   background: var(--panel);
   border: 1px solid var(--borde);
   border-radius: 10px;
-  font: 0.8em / 1.55 var(--mono);
+  font: 0.7em / 1.55 var(--mono); /* pequeño para que las líneas largas quepan */
   overflow: auto;
-}
-
-/* Al proyectar la letra de la diapositiva ya es grande; el código se achica
-   para que las líneas largas quepan sin barra horizontal. */
-.proyectar .codigo {
-  font-size: 0.7em;
 }
 
 /* ---------- Tarjetas ---------- */

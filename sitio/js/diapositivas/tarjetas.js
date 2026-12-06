@@ -1,6 +1,6 @@
 // Diapositiva de tarjetas: un título, una entrada opcional y una cuadrícula.
 //   { titulo, entrada?, columnas?, pie?,
-//     tarjetas: [{ titulo, texto, comandos?: [texto], destacada?, sistema? }] }
+//     tarjetas: [{ titulo, texto, comandos?: [texto], destacada?, sistema?, icono? }] }
 // "destacada" ocupa todo el ancho. "sistema" ("windows" o "unix") marca la
 // tarjeta que corresponde al sistema operativo de quien está viendo la página.
 import { crearElemento, terminal } from "./comun.js";
@@ -24,7 +24,7 @@ export function crearTarjetas(diapo) {
     const suya = t.sistema === sistemaActual;
     const tarjeta = crearElemento(`
       <article class="tarjeta${t.destacada ? " destacada" : ""}${suya ? " suya" : ""}">
-        <h3>${t.titulo}${suya ? `<span class="marca">Tu sistema</span>` : ""}</h3>
+        <h3>${t.icono ? `<img src="${t.icono}" alt="">` : ""}${t.titulo}${suya ? `<span class="marca">Tu sistema</span>` : ""}</h3>
         <div class="tarjeta-texto">${t.texto ?? ""}</div>
       </article>`);
     if (t.comandos) tarjeta.appendChild(terminal(t.comandos));

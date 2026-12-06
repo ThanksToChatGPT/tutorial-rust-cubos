@@ -5,7 +5,7 @@ export default {
     {
       titulo: "Lo que quedó por fuera",
       texto: `
-        <p>Para que cupiera en 30 minutos dejamos por fuera las macros propias (<code>macro_rules!</code>), <code>unsafe</code> (la salida de emergencia para hacer lo que el compilador no puede revisar), <code>async</code>/<code>await</code> con Tokio, los lifetimes escritos a mano (<code>'a</code>) y los tipos <code>Rc</code>, <code>RefCell</code> y <code>Weak</code>.</p>
+        <p>Para que cupiera en la clase dejamos por fuera las macros propias (<code>macro_rules!</code>), <code>unsafe</code> (la salida de emergencia para hacer lo que el compilador no puede revisar), <code>async</code>/<code>await</code> con Tokio, los lifetimes escritos a mano (<code>'a</code>) y los tipos <code>Rc</code>, <code>RefCell</code> y <code>Weak</code>.</p>
         <p>Para paralelizar datos sin escribir hilos a mano está la librería <b>Rayon</b>: cambiar <code>.iter()</code> por <code>.par_iter()</code> reparte el trabajo entre los núcleos.</p>`,
     },
     {
@@ -24,7 +24,7 @@ export default {
       tipo: "portada",
       titulo: "Gracias",
       subtitulo: "¿Preguntas?",
-      integrantes: ["Integrantes: (pendiente)"],
+      integrantes: ["Kevin, Victor, Keynes, Daniel y Jonathan"],
     },
   ],
 };

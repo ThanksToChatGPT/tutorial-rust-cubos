@@ -4,6 +4,9 @@ import { crearTeoria } from "./teoria.js";
 import { crearPortada } from "./portada.js";
 import { crearLineaTiempo } from "./lineaTiempo.js";
 import { crearTarjetas } from "./tarjetas.js";
+import { crearFotos } from "./fotos.js";
+import { crearBarras } from "./barras.js";
+import { crearCubos } from "./cubos.js";
 
 export { crearReto } from "./reto.js";
 
@@ -12,6 +15,9 @@ const COMPONENTES = {
   portada: crearPortada,
   "linea-tiempo": crearLineaTiempo,
   tarjetas: crearTarjetas,
+  fotos: crearFotos,
+  barras: crearBarras,
+  cubos: crearCubos,
 };
 
 export function crearDiapositiva(diapo) {

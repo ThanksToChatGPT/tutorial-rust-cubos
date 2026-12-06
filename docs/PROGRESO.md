@@ -97,16 +97,23 @@ Probado:
 
 ## Para presentar el lunes
 
-- Retos en vivo: 2.1, 4.1, 5.1 y 10.1 (diapositiva 37). El índice (tecla I) los marca con "En vivo".
+- Retos en vivo: 2.1, 4.1, 5.1 y 10.1 (diapositiva 40). El índice (tecla I) los marca con "En vivo".
 - Conviene llevar el servidor propio encendido como respaldo por si falla internet: `docker compose up -d` en `servidor/` y elegir "Servidor propio" arriba.
 - El navegador guarda el código y el progreso de cada reto. Para empezar limpio en el computador de la presentación, borrar los datos del sitio en el navegador.
 
+## Historia con fotos e IA (2026-12-06)
+
+- Tres diapositivas nuevas en la introducción: "De C a Rust en cuatro momentos", "2026: con la IA, Rust es el que más crece" y "Anthropic pasó su API de Python a Rust". Ahora hay 47 y el reto 10.1 queda en la 40.
+- Fotos en `sitio/fotos/` y logos en `sitio/logos/`; los créditos están en cada diapositiva.
+- La letra ahora también depende del alto de la ventana, para que nada se salga sin pantalla completa.
+- Dato de Stack Overflow actualizado a la encuesta de 2026.
+
 ## Problemas abiertos
 
-- Faltan los nombres de los integrantes: dicen "(pendiente)" en la portada (`contenido/00-inicio/tema.js`) y en la última diapositiva (`contenido/12-cierre/tema.js`).
+- En la portada y en el cierre los integrantes están solo con el primer nombre; faltan los apellidos.
 - El PDF `12_Lineamientos_Presentacion .pdf` no está en `Presentacion/`. Usamos el resumen de `Tutorial_Rust_Lineamientos.md`.
 - No hay Rust instalado en el equipo; se prueba con el Playground y con el servidor propio en Docker.
 
 ## Siguiente paso
 
-Poner los nombres de los integrantes. Después, cuando el grupo lo decida, copiar `sitio/` a `progconcurrente/tutoriales/Rust_2026_02/` del repositorio del profesor (todavía no se ha tocado ese repositorio).
+Completar los apellidos. Después, cuando el grupo lo decida, copiar `sitio/` a `progconcurrente/tutoriales/Rust_2026_02/` del repositorio del profesor (todavía no se ha tocado ese repositorio).

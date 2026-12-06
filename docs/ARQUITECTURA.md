@@ -48,6 +48,9 @@ Cada tipo de diapositiva es un componente: una función que recibe los datos de 
 | `portada.js` | `portada` | Título grande, subtítulo, datos del curso e integrantes (portada y cierre) |
 | `lineaTiempo.js` | `linea-tiempo` | Un carril por lenguaje con sus hitos y la lista de hitos debajo |
 | `tarjetas.js` | `tarjetas` | Cuadrícula de tarjetas, con comandos copiables y una tarjeta destacada opcional |
+| `fotos.js` | `fotos` | Fila de fotos o logos con año, título y texto |
+| `barras.js` | `barras` | Gráfica de barras animada y tarjetas al lado |
+| `cubos.js` | `cubos` | Foto con cifras y 100 cubos que cambian con botones |
 | `reto.js` | (los retos) | Editor, botones, consola, pistas, veredicto y mundo 3D |
 | `comun.js` | | Piezas compartidas: crear un elemento, código Rust con colores, comandos con botón de copiar |
 

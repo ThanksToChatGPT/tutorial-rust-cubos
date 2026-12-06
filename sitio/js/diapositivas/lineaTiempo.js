@@ -1,5 +1,5 @@
 // Línea de tiempo con un carril por lenguaje y la lista de hitos debajo.
-//   { titulo, desde, hasta, lenguajes: [{ nombre, color, hitos: [[año, texto]] }] }
+//   { titulo, desde, hasta, lenguajes: [{ nombre, color, icono?, claro?, hitos: [[año, texto]] }] }
 // El carril empieza en el primer hito y llega hasta "hasta".
 import { crearElemento } from "./comun.js";
 
@@ -26,9 +26,9 @@ export function crearLineaTiempo(diapo) {
     decadas.push(`<span style="left: ${posicion(anio)}">${anio}</span>`);
   }
 
-  const columnas = diapo.lenguajes.map(({ nombre, color, hitos }) => `
+  const columnas = diapo.lenguajes.map(({ nombre, color, icono, claro, hitos }) => `
     <div class="hitos" style="--color: ${color}">
-      <h3>${nombre}</h3>
+      <h3>${icono ? `<img class="${claro ? "claro" : ""}" src="${icono}" alt="">` : ""}${nombre}</h3>
       <dl>${hitos.map(([anio, texto]) => `<dt>${anio}</dt><dd>${texto}</dd>`).join("")}</dl>
     </div>`);
 

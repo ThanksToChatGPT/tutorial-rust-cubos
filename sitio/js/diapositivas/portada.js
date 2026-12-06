@@ -1,5 +1,5 @@
 // Portada y cierre: título grande, una línea debajo y datos del curso.
-//   { titulo, subtitulo?, detalles?: [texto], integrantes?: [nombre] }
+//   { titulo, logo?, subtitulo?, detalles?: [texto], integrantes?: [nombre] }
 import { crearElemento } from "./comun.js";
 
 // Bloques que adornan la portada, con las mismas texturas del mundo.
@@ -13,6 +13,7 @@ export function crearPortada(diapo) {
   const seccion = crearElemento(`
     <section class="diapo portada">
       <div class="contenido">
+        ${diapo.logo ? `<img class="portada-logo claro" src="${diapo.logo}" alt="Logo de Rust">` : ""}
         <div class="bloques">${bloques}</div>
         <h1>${diapo.titulo}</h1>
         ${diapo.subtitulo ? `<p class="subtitulo">${diapo.subtitulo}</p>` : ""}

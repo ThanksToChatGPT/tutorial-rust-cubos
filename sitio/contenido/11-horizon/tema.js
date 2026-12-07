@@ -3,10 +3,31 @@ export default {
 
   teoria: [
     {
+      tipo: "barras",
       titulo: "Horizon: un juego de cubos real, reescrito en Rust",
-      texto: `
-        <p><b>Horizon</b> (playhorizon.dev) es el cliente de Minecraft: Java Edition 26.3 y su lógica de juego reescritos en Rust, un subsistema a la vez. Cada parte se compara contra el juego original con pruebas automáticas. Es código abierto y lo han construido más de 400 personas.</p>
-        <p>En sus propias mediciones, en un portátil ThinkPad T470, Horizon da en promedio 209 cuadros por segundo contra 126 del original, usa 0,8 GB de memoria contra 2,0 GB y tiene la mitad de tirones por minuto. No gana en todo: cargar terreno nuevo le toma 59,7 s contra 46,9 s.</p>`,
+      entrada: `<b>Horizon</b> (playhorizon.dev) es el cliente de Minecraft: Java Edition 26.3 y su lógica de juego reescritos en Rust, un subsistema a la vez.`,
+      subtitulo: "Sus mediciones en un portátil ThinkPad T470",
+      barras: [
+        { grupo: "Cuadros por segundo, en promedio (más es mejor)", nombre: "Horizon", valor: 209, texto: "209", icono: "logos/rust.svg", claro: true, destacada: true },
+        { grupo: "Cuadros por segundo, en promedio (más es mejor)", nombre: "Original", valor: 126, texto: "126", icono: "logos/java.svg" },
+        { grupo: "Memoria que usa (menos es mejor)", nombre: "Horizon", valor: 0.8, texto: "0,8 GB", icono: "logos/rust.svg", claro: true, destacada: true },
+        { grupo: "Memoria que usa (menos es mejor)", nombre: "Original", valor: 2.0, texto: "2,0 GB", icono: "logos/java.svg" },
+      ],
+      tarjetas: [
+        {
+          titulo: "Hecho entre más de 400 personas",
+          texto: "Es código abierto. Cada parte se compara contra el juego original con pruebas automáticas.",
+        },
+        {
+          titulo: "La mitad de tirones",
+          texto: "Por minuto, Horizon se traba la mitad de veces que el original.",
+        },
+        {
+          titulo: "No gana en todo",
+          texto: "Cargar terreno nuevo le toma 59,7 s, contra 46,9 s del original.",
+        },
+      ],
+      fuente: "Fuente: playhorizon.dev, benchmarks (diciembre de 2026).",
     },
     {
       titulo: "¿Por qué Rust sirve para algo así?",

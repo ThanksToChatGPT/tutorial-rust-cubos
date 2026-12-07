@@ -1,7 +1,7 @@
 // Diapositiva de tarjetas: un título, una entrada opcional y una cuadrícula.
 //   { titulo, entrada?, columnas?, pie?,
-//     tarjetas: [{ titulo, texto, comandos?: [texto], destacada?, sistema?, icono? }] }
-// "destacada" ocupa todo el ancho. "sistema" ("windows" o "unix") marca la
+//     tarjetas: [{ titulo, texto, comandos?: [texto], destacada?, ancho?, sistema?, icono? }] }
+// "destacada" ocupa todo el ancho. "ancho" dice cuántas columnas ocupa la tarjeta. "sistema" ("windows" o "unix") marca la
 // tarjeta que corresponde al sistema operativo de quien está viendo la página.
 import { crearElemento, terminal } from "./comun.js";
 
@@ -23,7 +23,7 @@ export function crearTarjetas(diapo) {
   for (const t of diapo.tarjetas) {
     const suya = t.sistema === sistemaActual;
     const tarjeta = crearElemento(`
-      <article class="tarjeta${t.destacada ? " destacada" : ""}${suya ? " suya" : ""}">
+      <article class="tarjeta${t.destacada ? " destacada" : ""}${suya ? " suya" : ""}"${t.ancho ? ` style="grid-column: span ${t.ancho}"` : ""}>
         <h3>${t.icono ? `<img src="${t.icono}" alt="">` : ""}${t.titulo}${suya ? `<span class="marca">Tu sistema</span>` : ""}</h3>
         <div class="tarjeta-texto">${t.texto ?? ""}</div>
       </article>`);

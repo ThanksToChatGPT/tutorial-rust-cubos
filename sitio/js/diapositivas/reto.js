@@ -27,7 +27,6 @@ function plantilla(reto, numero, lado) {
         <div class="botones">
           <button class="ejecutar principal" title="Ctrl + Enter">Ejecutar</button>
           <button class="pista">Pista</button>
-          <button class="ver-solucion">Ver solución</button>
           <button class="reiniciar">Reiniciar</button>
           <button class="siguiente">Siguiente</button>
         </div>
@@ -39,7 +38,6 @@ function plantilla(reto, numero, lado) {
         <div class="controles-mundo">
           <label>Velocidad <input type="range" class="velocidad" min="0" max="100"></label>
           <button class="saltar">Saltar animación</button>
-          <label><input type="checkbox" class="por-hilo"> Color por hilo</label>
           <span class="leyenda"></span>
         </div>
       </div>
@@ -170,25 +168,17 @@ export function crearReto(reto, { numero, lado, escena, preludio, backend, irAlS
     consola.innerHTML = "";
   }
 
-  function verSolucion() {
-    if (!confirm("¿Reemplazar tu código por la solución?")) return;
-    editor.setValue(reto.solucion);
-  }
-
   $(".ejecutar").onclick = correr;
   $(".reiniciar").onclick = reiniciar;
   $(".pista").onclick = abrirPista;
-  $(".ver-solucion").onclick = verSolucion;
   $(".siguiente").onclick = irAlSiguiente;
   $(".saltar").onclick = () => escena.saltar();
   $(".velocidad").oninput = (e) => {
     escena.velocidad = bloquesPorSegundo(+e.target.value);
     progreso.guardarOpcion("velocidad", +e.target.value);
   };
-  $(".por-hilo").onchange = (e) => colorearPorHilo(e.target.checked);
 
   function colorearPorHilo(activo) {
-    $(".por-hilo").checked = activo;
     escena.cambiarColorPorHilo(activo);
     const nombres = ["main", "1", "2", "3", "4"];
     $(".leyenda").innerHTML = activo

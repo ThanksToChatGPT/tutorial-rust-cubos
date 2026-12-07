@@ -1,6 +1,6 @@
 // Arma las diapositivas a partir de contenido/ y maneja la navegación.
 import { cargarTemas, cargarPreludio } from "./contenido.js";
-import { BACKENDS } from "./ejecutar.js";
+import { BACKEND_EN_USO } from "./ejecutar.js";
 import { Escena } from "./escena.js";
 import { crearDiapositiva, crearReto } from "./diapositivas/index.js";
 import * as progreso from "./progreso.js";
@@ -13,7 +13,7 @@ const diapos = []; // { elemento, activar?, tema, titulo, reto? }
 let actual = 0;
 let numeroDeReto = 0;
 
-const backend = () => document.querySelector("#backend").value;
+const backend = () => BACKEND_EN_USO;
 
 for (const tema of temas) {
   // Los temas con retos llevan número, sacado de la carpeta: "04-enums" es el tema 4.
@@ -110,11 +110,6 @@ document.addEventListener("keydown", (e) => {
 });
 
 // --- Barra superior ---
-
-const selector = document.querySelector("#backend");
-for (const [clave, { nombre }] of Object.entries(BACKENDS)) selector.add(new Option(nombre, clave));
-selector.value = progreso.opcion("backend", "playground");
-selector.onchange = () => progreso.guardarOpcion("backend", selector.value);
 
 document.querySelector("#anterior").onclick = () => ir(actual - 1);
 document.querySelector("#siguiente").onclick = () => ir(actual + 1);

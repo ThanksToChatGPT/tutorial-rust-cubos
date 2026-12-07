@@ -118,5 +118,5 @@ El tutorial se va a ver casi siempre en un proyector, así que el tamaño grande
 
 ## Publicación en GitHub Pages
 
-El repositorio tiene un flujo de GitHub Actions (`.github/workflows/pages.yml`) que publica la carpeta `sitio/` cada vez que se sube algo a `main`. En la página publicada el código se compila en el Rust Playground oficial, que es la opción por defecto. El selector sigue ofreciendo el servidor propio para quien lo tenga corriendo en su computador.
+El repositorio tiene un flujo de GitHub Actions (`.github/workflows/pages.yml`) que publica la carpeta `sitio/` cada vez que se sube algo a `main`. En la página publicada el código se compila en el Rust Playground oficial, que es la opción por defecto. La página ya no tiene selector: siempre usa el Playground. Para una emergencia se cambia `BACKEND_EN_USO` en `sitio/js/ejecutar.js` a `"azure"`, el mismo servidor de `servidor/` montado en una máquina de Azure.
 

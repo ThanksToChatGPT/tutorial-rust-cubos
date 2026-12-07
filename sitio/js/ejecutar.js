@@ -6,6 +6,11 @@ export const BACKENDS = {
   local: { nombre: "Servidor propio (localhost:8080)", url: "http://localhost:8080/execute" },
 };
 
+// Dónde se compila. La página no deja escogerlo: siempre usa este.
+// Para una emergencia (por ejemplo, si el Playground se cae), cambiar a "local"
+// o agregar arriba otro backend con su url y ponerlo aquí.
+export const BACKEND_EN_USO = "playground";
+
 // El código del estudiante va primero y el preludio después, para que las
 // líneas de los errores coincidan con las del editor.
 export function unirConPreludio(codigo, preludio, mundoInicial = []) {

@@ -29,7 +29,7 @@ Si no hay internet, o para no depender del Playground, se puede compilar en un s
 docker compose up -d --build
 ```
 
-La primera vez tarda unos minutos porque baja la imagen de Rust. Queda escuchando en http://localhost:8080/execute, con la misma API del Playground. En la página se elige "Servidor propio" en el selector "Compilar en". Para apagarlo: `docker compose down`.
+La primera vez tarda unos minutos porque baja la imagen de Rust. Queda escuchando en http://localhost:8080/execute, con la misma API del Playground. La página no deja escoger dónde compilar: para usar el servidor propio hay que cambiar `BACKEND_EN_USO` a `"local"` en `sitio/js/ejecutar.js`. Para apagarlo: `docker compose down`.
 
 El código de los estudiantes corre sin acceso a internet, con 5 s de tiempo, 512 MB de memoria y 1 MB de salida como máximo.
 

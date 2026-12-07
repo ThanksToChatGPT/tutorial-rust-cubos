@@ -51,6 +51,7 @@ Cada tipo de diapositiva es un componente: una función que recibe los datos de 
 | `fotos.js` | `fotos` | Fila de fotos o logos con año, título y texto |
 | `barras.js` | `barras` | Gráfica de barras animada y tarjetas al lado |
 | `cubos.js` | `cubos` | Foto con cifras y 100 cubos que cambian con botones |
+| `sopa.js` | `sopa` | La regla de los préstamos con una olla de sopa animada |
 | `reto.js` | (los retos) | Editor, botones, consola, pistas, veredicto y mundo 3D |
 | `comun.js` | | Piezas compartidas: crear un elemento, código Rust con colores, comandos con botón de copiar |
 

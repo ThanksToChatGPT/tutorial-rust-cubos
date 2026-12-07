@@ -7,6 +7,7 @@ import { crearTarjetas } from "./tarjetas.js";
 import { crearFotos } from "./fotos.js";
 import { crearBarras } from "./barras.js";
 import { crearCubos } from "./cubos.js";
+import { crearSopa } from "./sopa.js";
 
 export { crearReto } from "./reto.js";
 
@@ -18,6 +19,7 @@ const COMPONENTES = {
   fotos: crearFotos,
   barras: crearBarras,
   cubos: crearCubos,
+  sopa: crearSopa,
 };
 
 export function crearDiapositiva(diapo) {

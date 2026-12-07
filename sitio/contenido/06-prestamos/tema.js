@@ -19,11 +19,17 @@ export default {
 
   teoria: [
     {
+      tipo: "sopa",
       titulo: "Muchos lectores o un solo escritor",
       texto: `
         <p>Una referencia <code>&amp;T</code> deja leer y una <code>&amp;mut T</code> deja cambiar. La regla: puede haber <b>muchas</b> referencias de lectura <b>o una sola</b> de escritura, nunca las dos a la vez.</p>
         <p>Así el compilador descarta lo que en C es un puntero colgante y en Java una <code>ConcurrentModificationException</code>.</p>
         <p>Cada referencia vive hasta su último uso. A eso se le llama <i>lifetime</i>; casi nunca hay que escribirlo.</p>`,
+      casos: [
+        { boton: "Todos leen", escena: "miran", bien: true, veredicto: "Muchos lectores: compila" },
+        { boton: "Uno le echa cilantro", escena: "cambia", bien: true, veredicto: "Un solo escritor: compila" },
+        { boton: "Las dos a la vez", escena: "ambos", bien: false, veredicto: "La sopa que leyó ya no es la misma: error E0502" },
+      ],
       codigo: String.raw`let mut chunk = vec![Bloque::Tierra; 256];
 
 let a = &chunk;

@@ -15,7 +15,7 @@ const temas = await cargarTemas(leerTexto);
 const preludio = await cargarPreludio(leerTexto);
 
 async function correr(reto, codigo) {
-  const completo = unirConPreludio(codigo, preludio, reto.mundoInicial ?? []);
+  const completo = unirConPreludio(codigo, preludio + (reto.apoyo ?? ""), reto.mundoInicial ?? []);
   const resultado = await ejecutar(completo, backend);
   const salida = leerSalida(resultado.stdout);
   const mundo = new Mundo(reto.mundoInicial ?? []);
@@ -31,9 +31,10 @@ for (const tema of temas) {
     const problemas = [];
     const inicio = Date.now();
 
-    const sol = await correr(reto, reto.solucion);
-    if (!sol.resultado.exito) problemas.push(`la solución no corre:\n${sol.resultado.stderr}`);
-    const error = reto.verificar(sol.mundo, sol.salida.texto, sol.salida);
+    // Los retos con premio no publican la solución; solo se prueba el código inicial.
+    const sol = await correr(reto, reto.solucion ?? reto.inicial);
+    if (reto.solucion && !sol.resultado.exito) problemas.push(`la solución no corre:\n${sol.resultado.stderr}`);
+    const error = reto.solucion && reto.verificar(sol.mundo, sol.salida.texto, sol.salida);
     if (error) problemas.push(`la solución no pasa el verificador: ${error}`);
 
     const ini = await correr(reto, reto.inicial);
